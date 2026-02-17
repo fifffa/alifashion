@@ -108,4 +108,4 @@ export async function getSkuDetail(productId) {
   }
 }
 
-getSkuDetail(1005007383775326);
+getSkuDetail(1005007857135522);
