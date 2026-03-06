@@ -525,123 +525,501 @@ const norm = (v) =>
 (async () => {
   await dbConnect();
 
-  // 정확히 14등분하기
+  // 정확히 4등분하기
 
-  const productCategories = await ProductCategories.find();
-  const total = productCategories.length;
-  const baseSize = Math.floor(total / 14); // 기본 크기
-  let remainder = total % 14; // 남는 개수
+  const divided = [
+    // ------------------------- 여성 의류 -----------------------------
 
-  const divided = [];
-  let start = 0;
+    {
+      cId: "200000345", // 여성 의류
+      cn: "여성 의류",
+      categorieList: [
+        {
+          cId: "200129142", // 가죽
+          cn: "가죽",
+        },
+        {
+          cId: "200000366", // 긴바지
+          cn: "긴바지",
+        },
+        {
+          cId: "202212821", // 데님 반바지
+          cn: "데님 반바지",
+        },
+        {
+          cId: "201240202", // 캐주얼 팬츠
+          cn: "캐주얼 팬츠",
+        },
+        {
+          cId: "200000865", // 레깅스
+          cn: "레깅스",
+        },
+        {
+          cId: "200003908", // 모피
+          cn: "모피",
+        },
+        {
+          cId: "200001911", // 모피 & 인조 모피
+          cn: "모피 & 인조 모피",
+        },
+        {
+          cId: "200000367", // 반바지
+          cn: "반바지",
+        },
+        {
+          cId: "201516501", // 빅사이즈
+          cn: "빅사이즈",
+        },
+        {
+          cId: "201531101", // 셋업
+          cn: "셋업",
+        },
+        {
+          cId: "200001918", // 수영복
+          cn: "수영복",
+        },
+        {
+          cId: "201241002", // 스웨터 및 점퍼
+          cn: "스웨터 및 점퍼",
+        },
+        {
+          cId: "349", // 스커트
+          cn: "스커트",
+        },
+        {
+          cId: "201303001", // 여성 탑스
+          cn: "여성 탑스",
+        },
+        {
+          cId: "200000347", // 원피스
+          cn: "원피스",
+        },
+        {
+          cId: "200001909", // 인조가죽
+          cn: "인조가죽",
+        },
+        {
+          cId: "200001912", // 재킷 및 정장
+          cn: "재킷 및 정장",
+        },
+        {
+          cId: "200001908", // 점퍼
+          cn: "점퍼",
+        },
+        {
+          cId: "202219298", // 청바지(신품)
+          cn: "청바지(신품)",
+        },
+        {
+          cId: "200000796", // 코트 및 자켓
+          cn: "코트 및 자켓",
+        },
+        {
+          cId: "201240602", // 점프수트 및 롬퍼
+          cn: "점프수트 및 롬퍼",
+        },
+        {
+          cId: "200000778", // 탑 & 티셔츠
+          cn: "탑 & 티셔츠",
+        },
+        {
+          cId: "200128142", // 패딩 자켓
+          cn: "패딩 자켓",
+        },
+        {
+          cId: "200000348", // 후드티 & 맨투맨
+          cn: "후드티 & 맨투맨",
+        },
+        {
+          cId: "200001908", // 여성 점퍼
+          cn: "여성 점퍼",
+        },
+      ],
+    },
 
-  for (let i = 0; i < 14; i++) {
-    // 나머지가 남아있으면 이 그룹은 +1개 더 받음
-    const extra = remainder > 0 ? 1 : 0;
-    const end = start + baseSize + extra;
+    // --------------------------------------- 남성 의류 ---------------------------------------
 
-    divided.push(productCategories.slice(start, end));
-    start = end;
-    remainder--;
-  }
+    {
+      cId: "200000343", // 남성 의류
+      cn: "남성 의류",
+      categorieList: [
+        {
+          cId: "202236004", // 남성 세트(신규)
+          cn: "남성 세트(신규)",
+        },
+        {
+          cId: "201236604", // 남성용 셔츠
+          cn: "남성용 셔츠",
+        },
+        {
+          cId: "201240601", // 바지
+          cn: "바지",
+        },
+        {
+          cId: "200005141", // 반바지
+          cn: "반바지",
+        },
+        {
+          cId: "201236604", // 스웨터
+          cn: "스웨터",
+        },
+        {
+          cId: "200128143", // 패딩 코트 & 베스트 조끼
+          cn: "패딩 코트 & 베스트 조끼",
+        },
+        {
+          cId: "200001877", // 점퍼
+          cn: "점퍼",
+        },
+        {
+          cId: "200001819", // 정장 및 자켓
+          cn: "정장 및 자켓",
+        },
+        {
+          cId: "202220211", // 청바지(신품)
+          cn: "청바지(신품)",
+        },
+        {
+          cId: "200000795", // 코트 및 재킷
+          cn: "코트 및 재킷",
+        },
+        {
+          cId: "200000779", // 탑 & 티셔츠
+          cn: "탑 & 티셔츠",
+        },
+        {
+          cId: "200000344", // 후드 & 맨투맨
+          cn: "후드 & 맨투맨",
+        },
+      ],
+    },
 
-  //
+    // ------------------------------ 스포츠 신발 , 의류 및 액세서리 ------------------------------
+
+    {
+      cId: "201768104", // 스포츠 신발, 의류 및 액세서리
+      cn: "스포츠 신발, 의류 및 액세서리",
+      categorieList: [
+        {
+          cId: "201445239", // 댄스
+          cn: "댄스",
+        },
+        {
+          cId: "200046142", // 스포츠 가방
+          cn: "스포츠 가방",
+        },
+        {
+          cId: "202228436", // 스포츠 액세서리
+          cn: "스포츠 액세서리",
+        },
+        {
+          cId: "200000950", // 운동화
+          cn: "운동화",
+        },
+        {
+          cId: "301", // 스포츠웨어
+          cn: "스포츠웨어",
+        },
+        {
+          cId: "200000565", // 요가
+          cn: "요가",
+        },
+      ],
+    },
+
+    // ------------------------------ 가방 및 캐리어 ------------------------------
+
+    {
+      cId: "1524", // 가방 및 캐리어
+      cn: "가방 및 캐리어",
+      categorieList: [
+        {
+          cId: "152409", // 가방 부속품
+          cn: "가방 부속품",
+        },
+        {
+          cId: "201295902", // 겨울 가방
+          cn: "겨울 가방",
+        },
+        {
+          cId: "201337808", // 남자 가방
+          cn: "남자 가방",
+        },
+        {
+          cId: "3805", // 다용도 가방 및 파우치
+          cn: "다용도 가방 및 파우치",
+        },
+        {
+          cId: "202236005", // 배낭
+          cn: "배낭",
+        },
+        {
+          cId: "152402", // 비즈니스 통근용 노트북 가방
+          cn: "비즈니스 통근용 노트북 가방",
+        },
+        {
+          cId: "201376929", // 아동용 가방
+          cn: "아동용 가방",
+        },
+        {
+          cId: "201336907", // 여성 핸드백
+          cn: "여성 핸드백",
+        },
+        {
+          cId: "201294604", // 여행 가방
+          cn: "여행 가방",
+        },
+        {
+          cId: "201296102", // 여행 액세서리
+          cn: "여행 액세서리",
+        },
+        {
+          cId: "201298604", // 여행용 캐리어
+          cn: "여행용 캐리어",
+        },
+        {
+          cId: "201396505", // 웨이스트백
+          cn: "웨이스트백",
+        },
+        {
+          cId: "202235009", // 정리함 가방
+          cn: "정리함 가방",
+        },
+        {
+          cId: "3803", // 지갑 및 홀더
+          cn: "지갑 및 홀더",
+        },
+        {
+          cId: "380520", // 책가방
+          cn: "책가방",
+        },
+        {
+          cId: "201401303", // 체스트백
+          cn: "체스트백",
+        },
+      ],
+    },
+
+    // // ------------------------------ 남성 신발 ------------------------------
+
+    {
+      cId: "322", // 신발
+      cn: "신발",
+      categorieList: [
+        {
+          cId: "200131145", // 남성 신발
+          cn: "남성 신발",
+        },
+        {
+          cId: "201531001", // 남성 캐주얼 신발
+          cn: "남성 캐주얼 신발",
+        },
+        {
+          cId: "200129144", // 남성 고무 신발
+          cn: "남성 고무 신발",
+        },
+        {
+          cId: "202226808", // 남성 부츠(신품)
+          cn: "남성 부츠(신품)",
+        },
+        {
+          cId: "200132143", // 남성 샌들
+          cn: "남성 샌들",
+        },
+        {
+          cId: "200129146", // 남성 정장구두
+          cn: "남성 정장구두",
+        },
+        {
+          cId: "202227808", // 남성용 기능성 신발
+          cn: "남성용 기능성 신발",
+        },
+        {
+          cId: "202226809", // 남성용 슬리퍼(신품)
+          cn: "남성용 슬리퍼(신품)",
+        },
+        {
+          cId: "202226817", // 남성용 로퍼
+          cn: "남성용 로퍼",
+        },
+        {
+          cId: "201531001", // 캐주얼 운동화
+          cn: "캐주얼 운동화",
+        },
+        {
+          cId: "32210", // 신발 끈
+          cn: "신발 액세서리",
+        },
+
+        {
+          cId: "3221015", // 신발 끈
+          cn: "신발 끈",
+        },
+        {
+          cId: "200002283", // 일반 깔창
+          cn: "일반 깔창",
+        },
+        {
+          cId: "100001674", // 쿠션 깔창
+          cn: "쿠션 깔창",
+        },
+      ],
+    },
+
+    // // -------------------- 여성 신발 ---------------------
+
+    {
+      cId: "322", // 여성 신발
+      cn: "신발",
+      categorieList: [
+        {
+          cId: "200133142", // 여성 고무 신발
+          cn: "여성 신발",
+        },
+        {
+          cId: "200129145", // 여성 고무 신발
+          cn: "여성 고무 신발",
+        },
+        {
+          cId: "202226807", // 여성 샌들(신제품)
+          cn: "여성 샌들(신제품)",
+        },
+        {
+          cId: "202227607", // 여성 캐주얼 신발(신상품)
+          cn: "여성 캐주얼 신발(신상품)",
+        },
+        {
+          cId: "202227015", // 여성용 기능성 신발
+          cn: "여성용 기능성 신발",
+        },
+        {
+          cId: "202227027", // 여성용 로퍼
+          cn: "여성용 로퍼",
+        },
+        {
+          cId: "202227218", // 여성용 메리제인 신발
+          cn: "여성용 메리제인 신발",
+        },
+        {
+          cId: "202227408", // 여성용 부츠(신제품)
+          cn: "여성용 부츠(신제품)",
+        },
+        {
+          cId: "202227014", // 여성용 슬리퍼(신품)
+          cn: "여성용 슬리퍼(신품)",
+        },
+        {
+          cId: "202227819", // 여성용 우븐 슈즈
+          cn: "여성용 우븐 슈즈",
+        },
+        {
+          cId: "202227407", // 펌프스(신품)
+          cn: "펌프스(신품)",
+        },
+        {
+          cId: "200001011", // 플랫슈즈
+          cn: "플랫슈즈",
+        },
+      ],
+    },
+  ];
+
+  // const chunkSize = Math.ceil(categoryList.length / 4);
+  // const divided = [];
+
+  // for (let i = 0; i < 4; i++) {
+  //   divided.push(categoryList.slice(i * chunkSize, (i + 1) * chunkSize));
+  // }
+
+  //  divided.length 6개
+
+  const categoryItem = divided[5];
+  const cnfields = ["c2n", "c3n", "c4n"];
 
   const listTasks = { item: [], dataBaseRes: [] };
 
-  // divided[2]은 2개로 나눠서 배포
-  //  .slice(0, Math.round(divided[2].length / 2))
-  //  .slice(Math.round(divided[2].length / 2), Math.round(divided[2].length ))
-
-  // ---- divided[5]은 2개로 나눠서 배포
-  // .slice(0, Math.round(divided[5].length / 2))
-  // .slice(
-  //   Math.round(divided[5].length / 2),
-  //   Math.round(divided[5].length )
   // )
 
-  // ---- divided[6]은 2개로 나눠서 배포
-  // .slice(0, Math.round(divided[6].length / 2))
-  // .slice(
-  //   Math.round(divided[6].length / 2),
-  //   Math.round(divided[6].length )
-  // )
+  const c1nItem = await fetchByCategory({
+    categoryId: categoryItem.cId,
+  });
 
-  // ---- divided[7]은 2개로 나눠서 배포
-  // .slice(0, Math.round(divided[7].length / 2))
-  // .slice(
-  //   Math.round(divided[7].length / 2),
-  //   Math.round(divided[7].length )
-  // )
+  console.log("c1nitem", c1nItem.items.length);
 
-  // ---- divided[10]은 2개로 나눠서 배포
-  // .slice(0, Math.round(divided[10].length / 2))
-  // .slice(
-  //   Math.round(divided[10].length / 2),
-  //   Math.round(divided[10].length )
-  // )
+  listTasks.item.push(...c1nItem.items);
 
-  // const categoryRes = divided[0]
-  //   // .slice(Math.round(divided[10].length / 2), Math.round(divided[10].length))
-  //   .map((item) =>
-  //     limit(async () => {
-  //       const cat = await ProductCategories.findOne({
-  //         cId: String(item.cId),
-  //       });
+  const categoryRes = categoryItem.categorieList
+    // .slice(Math.round(divided[10].length / 2), Math.round(divided[10].length))
+    .map((item) =>
+      limit(async () => {
+        // const cat = await ProductCategories.findOne({
+        //   cId: String(item.cId),
+        // });
 
-  //       if (!cat?._id) {
-  //         console.log("카테고리 없음:", item.cId);
-  //         return;
-  //       }
+        // if (!cat?._id) {
+        //   console.log("카테고리 없음:", item.cId);
+        //   return;
+        // }
 
-  //       let res = await ProductDetail.find({ cId1: cat._id })
-  //         .populate("cId1", "cId cn")
-  //         .populate("cId2", "cId cn")
-  //         .select("_id vol  ")
-  //         .lean();
+        // let c1nProduct = [];
 
-  //       if (!res?.length) {
-  //         res = await ProductDetail.find({ cId2: cat._id })
-  //           .populate("cId1", "cId cn")
-  //           .populate("cId2", "cId cn")
-  //           .select("_id vol  ")
-  //           .lean();
-  //       }
+        // c1nProduct = await ProductDetail.find({ c1n: categoryItem.cn })
+        //   .populate("cId1", "cId cn")
+        //   .populate("cId2", "cId cn")
+        //   .select("_id vol")
+        //   .lean();
 
-  //       const { items, raw, serverCount, filteredCount, note } =
-  //         await fetchByCategory({
-  //           categoryId: item.cId,
-  //         });
+        // listTasks.dataBaseRes.push(...c1nProduct);
 
-  //       console.log("cid:", item.cId);
-  //       console.log("items:", items.length);
-  //       console.log("res:", res.length);
+        let res = [];
 
-  //       // fetchByCategory안에 filtered 변수도 볼 것 !
+        for (const field of cnfields) {
+          res = await ProductDetail.find({
+            c1n: categoryItem.cn,
+            [field]: item.cn,
+          })
+            .populate("cId1", "cId cn")
+            .populate("cId2", "cId cn")
+            .select("_id vol")
+            .lean();
 
-  //       // fetchByCategory 에서 요청을 volume 이 170 이상인것만 받아옴 수정할려면 normalize함수 볼 것
+          if (res?.length) break;
+        }
+        const { items, raw, serverCount, filteredCount, note } =
+          await fetchByCategory({
+            categoryId: item.cId,
+          });
 
-  //       listTasks.item.push(...items);
-  //       listTasks.dataBaseRes.push(...res);
-  //     }),
-  //   );
+        console.log("cid:", item.cId);
+        console.log("CN:", item.cn);
+        console.log("items:", items.length);
+        console.log("res:", res.length);
 
-  // await Promise.allSettled(categoryRes);
+        // fetchByCategory안에 filtered 변수도 볼 것 !
+
+        // fetchByCategory 에서 요청을 volume 이 170 이상인것만 받아옴 수정할려면 normalize함수 볼 것
+
+        listTasks.item.push(...items);
+        listTasks.dataBaseRes.push(...res);
+      }),
+    );
+
+  await Promise.allSettled(categoryRes);
 
   // 단일 데이터베이스 요청
 
-  const categoryRes = async () => {
-    let res = await ProductDetail.find({ _id: "1005008152051252" })
-      .populate("cId1", "cId cn")
-      .populate("cId2", "cId cn")
-      .lean({ virtuals: true });
+  // const categoryRes = async () => {
+  //   let res = await ProductDetail.find({ _id: "1005008152051252" })
+  //     .populate("cId1", "cId cn")
+  //     .populate("cId2", "cId cn")
+  //     .lean({ virtuals: true });
 
-    // listTasks.item.push(...items);
-    listTasks.dataBaseRes.push({ _id: "1005008152051252" });
-    listTasks.dataBaseRes.push(...res);
-  };
+  //   // listTasks.item.push(...items);
+  //   listTasks.dataBaseRes.push({ _id: "1005008152051252" });
+  //   listTasks.dataBaseRes.push(...res);
+  // };
 
-  await categoryRes();
+  // await categoryRes();
 
   //  단일 카테고리 요청
   // const categoryRes = async () => {
@@ -667,24 +1045,7 @@ const norm = (v) =>
   console.log("item", listTasks.item.length);
 
   const items = (listTasks.item ?? []).filter((p) => {
-    console.log("p", p);
-    const limitCategory1 = categoryList.find(
-      (c) => c.categoryName === p.c1_name,
-    );
-    const limitCategory2 = categoryList.find(
-      (c) => c.categoryName === p.c2_name,
-    );
-
-    console.log("limitCategory1", limitCategory1);
-    console.log("limitCategory2", limitCategory2);
-
-    if (limitCategory1) {
-      return Number(p?.volume) >= limitCategory1.vol;
-    } else if (limitCategory2) {
-      return Number(p?.volume) >= limitCategory2.vol;
-    } else {
-      return Number(p?.volume) >= 150;
-    }
+    return Number(p?.volume) >= 1;
   });
   const dbs = listTasks.dataBaseRes ?? [];
 
