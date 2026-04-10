@@ -278,7 +278,7 @@ function finalizeAggToPayload(agg, { days7, isGlobal }) {
     console.log("✅ DB 연결 성공");
 
     // ✅ 여기만 바꾸면 됨
-    const TARGET = { c1n: "가방 및 캐리어" }; // "GLOBAL" | "여성 의류" | "남성 의류" | "신발" ...
+    const TARGET = { c1n: "가방 및 캐리어" }; // "GLOBAL" | "여성 의류" | "남성 의류" | "신발" | "가방 및 캐리어" ...
     const isGlobal = TARGET.c1n === "GLOBAL";
     const isShoes = TARGET.c1n === "신발";
 

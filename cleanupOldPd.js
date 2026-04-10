@@ -9,7 +9,7 @@ async function run() {
   // 기준 시각: 60일 전 pd값 전부 삭제
   const now = new Date();
   const cutoff = new Date(now);
-  cutoff.setDate(cutoff.getDate() - 61);
+  cutoff.setDate(cutoff.getDate() - 90);
 
   const res = await ProductDetail.updateMany({}, [
     {

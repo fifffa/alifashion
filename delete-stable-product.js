@@ -22,7 +22,7 @@ import dbConnect from "./utils/dbConnect.js";
  */
 export async function main({
   query = {},
-  days = 14, // ✅ 기본 14일
+  days = 7, // ✅ 기본 14일
   verbose = false,
   disconnectAfter = false,
   batchSize = 500,

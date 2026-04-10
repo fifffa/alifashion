@@ -20,7 +20,7 @@ import dbConnect from "./utils/dbConnect.js";
  */
 export async function main({
   query = {}, // 예: "1005009764703022" 또는 { _id: "..." } 또는 {}
-  days = 20,
+  days = 8,
   verbose = false,
   disconnectAfter = false,
   batchSize = 300,
@@ -46,8 +46,8 @@ export async function main({
   console.log(`🧭 threshold=${threshold.toISOString()} (${days}일 기준)`);
   console.log(
     `🧭 대상: ${isSingle ? "단일(_id 지정)" : "전체"} | query=${JSON.stringify(
-      query
-    )}`
+      query,
+    )}`,
   );
   console.log(`📦 배치크기=${batchSize}, 진행로그 간격=${progressEvery}`);
 
@@ -101,12 +101,12 @@ export async function main({
         console.log(
           `🧹 _id=${doc._id} | sil ${sil.length} → ${keep.length} (제거 ${
             removed.length
-          }) | threshold>=${threshold.toISOString()}`
+          }) | threshold>=${threshold.toISOString()}`,
         );
         console.log(
           `   📌 전체 최신=${newestAll ?? "없음"} | 유지 후 최신=${
             newestKept ?? "없음"
-          }`
+          }`,
         );
 
         // 제거된 SKU들의 "대략적인 식별 정보" 출력 (sId가 없으니 c/sp 일부만)
@@ -117,8 +117,8 @@ export async function main({
           console.log(
             `   🗑️ remove skuIndex=${r.index} | c="${String(c).slice(
               0,
-              30
-            )}" | sp="${String(sp).slice(0, 30)}" | pdKeys=${keyCount}`
+              30,
+            )}" | sp="${String(sp).slice(0, 30)}" | pdKeys=${keyCount}`,
           );
         }
         if (removed.length > 5)
@@ -142,7 +142,7 @@ export async function main({
 
     if (progressEvery > 0 && total % progressEvery === 0) {
       console.log(
-        `⏩ 진행: 처리=${total} | 업데이트=${updated} | 변화없음=${unchanged} | 제거SKU누적=${removedSkuCount} | 배치대기=${bulkOps.length}`
+        `⏩ 진행: 처리=${total} | 업데이트=${updated} | 변화없음=${unchanged} | 제거SKU누적=${removedSkuCount} | 배치대기=${bulkOps.length}`,
       );
     }
 
@@ -203,7 +203,7 @@ async function flushBulk(ops, isLast = false) {
     console.log(
       `💥 ${label} 실행: modified=${res?.modifiedCount ?? 0}, matched=${
         res?.matchedCount ?? 0
-      }, 배치크기=${ops.length}`
+      }, 배치크기=${ops.length}`,
     );
   } catch (err) {
     console.error(`❌ ${label} 에러:`, err?.message || err);
@@ -311,7 +311,6 @@ function countPdKeys(pd) {
 // 직접 실행 예시
 main({
   // query: "1005009764703022", // 단일 테스트
-  days: 13,
   verbose: true,
   disconnectAfter: true,
 }).catch((e) => {
